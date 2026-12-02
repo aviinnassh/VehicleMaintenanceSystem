@@ -117,16 +117,24 @@ WSGI_APPLICATION = 'config.wsgi.application'
 import os
 import sys
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.environ.get('DB_NAME', 'vehicle_maintenance_db'),
-        'USER': os.environ.get('DB_USER', 'vehicle_app'),
-        'PASSWORD': os.environ.get('DB_PASSWORD', 'vehicle_app'),
-        'HOST': os.environ.get('DB_HOST', '127.0.0.1'),
-        'PORT': os.environ.get('DB_PORT', '5433'),
+if os.environ.get('USE_SQLITE', 'False').lower() in ('true', '1', 'yes'):
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': os.environ.get('DB_NAME', 'vehicle_maintenance_db'),
+            'USER': os.environ.get('DB_USER', 'vehicle_app'),
+            'PASSWORD': os.environ.get('DB_PASSWORD', 'vehicle_app'),
+            'HOST': os.environ.get('DB_HOST', '127.0.0.1'),
+            'PORT': os.environ.get('DB_PORT', '5433'),
+        }
+    }
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
