@@ -206,6 +206,7 @@ EMAIL_TIMEOUT = 10
 
 # CORS Configuration
 CORS_ALLOWED_ORIGINS = [
+    'https://vehicle-maintenance-system-eta.vercel.app',
     'http://localhost:5173',
     'http://127.0.0.1:5173',
     'http://localhost:3000',
